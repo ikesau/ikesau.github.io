@@ -612,3 +612,7 @@
 - url: https://tinylittleoffice.com/
   title: tiny little office
   comment: browser-only office software suite
+
+- url: https://nextml.github.io/caption-contest-data/
+  title: new york caption contest dataset
+  comment: just a bunch of cartoons, really, but also useful for research
