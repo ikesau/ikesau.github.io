@@ -616,3 +616,9 @@
 - url: https://nextml.github.io/caption-contest-data/
   title: new york caption contest dataset
   comment: just a bunch of cartoons, really, but also useful for research
+
+- url: https://thefirmwarehub.com/
+  title: firmware hub
+  comment: >-
+    an incredible development in open-source, vibecoded firmware for the M-VAVE
+    FM-1 synthesizer
