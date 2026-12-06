@@ -1,0 +1,827 @@
+---
+title: "Major System Mnemonic Finder"
+description: "Enter a number and find common English words to memorize it with the Major System"
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Major System Mnemonic Finder</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family:
+          system-ui,
+          -apple-system,
+          sans-serif;
+        max-width: 600px;
+        margin: 0 auto;
+        padding: 20px;
+        color: #222;
+        --light: #fff;
+        --dark: #000;
+      }
+
+      h1 {
+        color: var(--dark);
+        background: var(--light);
+        padding: 16px;
+        margin: 0 -16px;
+        margin-bottom: 8px;
+      }
+
+      .section {
+        background: white;
+        margin-bottom: 16px;
+      }
+
+      .section.hidden {
+        display: none;
+      }
+
+      label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: #333;
+      }
+
+      input[type="text"] {
+        width: 100%;
+        padding: 12px;
+        font-size: 18px;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: 0.04em;
+        border: 2px solid #ddd;
+        outline: none;
+      }
+
+      input[type="text"]:focus {
+        border-color: #007bff;
+      }
+
+      .how-it-works {
+        font-size: 14px;
+        color: #555;
+        margin-bottom: 16px;
+      }
+
+      .how-it-works summary {
+        cursor: pointer;
+        color: #007bff;
+      }
+
+      .how-it-works summary:hover {
+        text-decoration: underline;
+      }
+
+      .how-it-works p {
+        margin: 8px 0;
+        line-height: 1.5;
+      }
+
+      .how-it-works code {
+        background: #e9ecef;
+        padding: 2px 6px;
+      }
+
+      .how-it-works a {
+        color: #007bff;
+      }
+
+      .mapping-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 10px 0;
+        font-size: 14px;
+      }
+
+      .mapping-table th,
+      .mapping-table td {
+        text-align: left;
+        padding: 4px 10px;
+        border-bottom: 1px solid #eee;
+      }
+
+      .mapping-table th {
+        color: #333;
+        background: #f8f9fa;
+      }
+
+      .mapping-table td:first-child {
+        font-weight: 700;
+        color: var(--dark);
+        width: 56px;
+      }
+
+      .grouping-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+
+      .grouping-hint {
+        font-size: 13px;
+        color: #666;
+      }
+
+      .link-btn {
+        background: none;
+        border: none;
+        color: #007bff;
+        cursor: pointer;
+        padding: 0;
+        font-size: 13px;
+      }
+
+      .link-btn:hover {
+        text-decoration: underline;
+      }
+
+      .link-btn.hidden {
+        display: none;
+      }
+
+      .group-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        row-gap: 8px;
+      }
+
+      .chunk-pill {
+        display: inline-flex;
+        align-items: center;
+        background: var(--light);
+        border: 1px solid #c6e8f5;
+        padding: 2px 4px;
+      }
+
+      .digit-char {
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--dark);
+        padding: 2px 5px;
+        font-variant-numeric: tabular-nums;
+        user-select: none;
+      }
+
+      .seam-btn {
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        padding: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition:
+          background-color 0.12s,
+          color 0.12s;
+      }
+
+      .split-seam {
+        width: 14px;
+        height: 26px;
+        color: #b7d6c8;
+        font-size: 12px;
+      }
+
+      .split-seam::after {
+        content: "·";
+      }
+
+      .split-seam:hover,
+      .split-seam:focus-visible {
+        background: #dff3ea;
+        color: var(--dark);
+        outline: none;
+      }
+
+      .split-seam:hover::after,
+      .split-seam:focus-visible::after {
+        content: "|";
+        font-weight: 700;
+      }
+
+      .merge-seam {
+        width: 24px;
+        height: 30px;
+        color: #888;
+        font-size: 15px;
+        font-weight: 600;
+      }
+
+      .merge-seam::after {
+        content: "+";
+      }
+
+      .merge-seam:hover,
+      .merge-seam:focus-visible {
+        background: #e8f3ff;
+        color: #007bff;
+        outline: none;
+      }
+
+      .results-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .chunk-card {
+        border: 1px solid #c6e8f5;
+      }
+
+      .chunk-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        padding: 10px 14px;
+        background: var(--light);
+        border-bottom: 1px solid #c6e8f5;
+      }
+
+      .chunk-title {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .chunk-digits {
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--dark);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .chunk-sounds {
+        font-size: 13px;
+        color: #555;
+      }
+
+      .chunk-count {
+        font-size: 13px;
+        color: #666;
+        white-space: nowrap;
+      }
+
+      .chunk-body {
+        padding: 10px 14px;
+      }
+
+      .word-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 10px;
+        line-height: 1.5;
+      }
+
+      .word-item {
+        font-size: 15px;
+        color: #222;
+      }
+
+      .more-btn {
+        margin-top: 8px;
+        background: none;
+        border: none;
+        color: #007bff;
+        cursor: pointer;
+        padding: 0;
+        font-size: 13px;
+      }
+
+      .more-btn:hover {
+        text-decoration: underline;
+      }
+
+      .no-words {
+        font-size: 14px;
+        color: #666;
+      }
+
+      .option-row {
+        margin-top: 10px;
+      }
+
+      .checkbox-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 14px;
+        font-weight: 400;
+        color: #444;
+        margin: 0;
+        cursor: pointer;
+        user-select: none;
+      }
+
+      .checkbox-label input[type="checkbox"] {
+        margin: 0;
+        cursor: pointer;
+      }
+
+      .other-words-group {
+        margin-top: 10px;
+        padding-top: 8px;
+        border-top: 1px dashed #d8ecf4;
+      }
+
+      .other-words-group.standalone {
+        margin-top: 0;
+        padding-top: 0;
+        border-top: none;
+      }
+
+      .other-words-label {
+        font-size: 12px;
+        color: #666;
+        margin-bottom: 4px;
+      }
+
+      .other-words-group .word-item {
+        color: #444;
+      }
+
+      .status {
+        font-size: 14px;
+        color: #666;
+        margin-top: 8px;
+      }
+
+      .status.hidden {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Major System Mnemonic Finder</h1>
+    <details class="how-it-works">
+      <summary>How does this work?</summary>
+      <p>
+        The
+        <a
+          href="https://en.wikipedia.org/wiki/Mnemonic_major_system"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Major System</a
+        >
+        turns digits into consonant sounds so you can memorize numbers as vivid
+        words and phrases. Vowels and <code>h</code>, <code>w</code>,
+        <code>y</code> are ignored.
+      </p>
+      <table class="mapping-table">
+        <thead>
+          <tr>
+            <th>Digit</th>
+            <th>Consonant sounds</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>0</td>
+            <td>s, z</td>
+          </tr>
+          <tr>
+            <td>1</td>
+            <td>t, d, th</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>n</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>m</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>r</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>l</td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td>j, ch, sh</td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td>c, k, g, q, ck</td>
+          </tr>
+          <tr>
+            <td>8</td>
+            <td>v, f, ph</td>
+          </tr>
+          <tr>
+            <td>9</td>
+            <td>p, b</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        This tool uses the
+        <a
+          href="http://www.speech.cs.cmu.edu/cgi-bin/cmudict"
+          target="_blank"
+          rel="noopener noreferrer"
+          >CMU Pronouncing Dictionary</a
+        >
+        filtered down to common English words and ordered by frequency. Because
+        it matches by pronunciation rather than spelling, silent letters (like
+        <em>knife</em> → <code>28</code>) and doubled letters (like
+        <em>butter</em> → <code>914</code>) work naturally.
+      </p>
+      <p>
+        By default, results only show words that start directly with the first
+        digit's consonant sound and letter (so <code>59</code> shows
+        <em>lab, lip, loop</em> rather than <em>help</em>). Turn on
+        <strong>Include leading vowels or h, w, y</strong> if you want extra
+        candidates for a tricky group.
+      </p>
+      <p>
+        Numbers are grouped into pairs by default. Click between any two digits
+        in the group bar to split or merge chunks (supports 1–4 digit words).
+      </p>
+    </details>
+
+    <div class="section">
+      <label for="number-input">Enter a number:</label>
+      <input
+        type="text"
+        id="number-input"
+        inputmode="numeric"
+        placeholder="Loading dictionary..."
+        autocomplete="off"
+        disabled
+      />
+      <div class="option-row">
+        <label class="checkbox-label">
+          <input type="checkbox" id="include-leading-toggle" />
+          Include words starting with vowels or h, w, y
+        </label>
+      </div>
+      <p class="status hidden" id="status-msg"></p>
+    </div>
+
+    <div class="section hidden" id="grouping-section">
+      <div class="grouping-header">
+        <span class="grouping-hint"
+          >Click between digits to split or merge groups:</span
+        >
+        <button type="button" class="link-btn hidden" id="reset-splits-btn">
+          Reset to pairs
+        </button>
+      </div>
+      <div class="group-bar" id="group-bar"></div>
+    </div>
+
+    <div class="section hidden" id="results-section">
+      <div class="results-list" id="results-list"></div>
+    </div>
+
+    <script>
+      const DIGIT_SOUNDS = {
+        0: "s/z",
+        1: "t/d/th",
+        2: "n",
+        3: "m",
+        4: "r",
+        5: "l",
+        6: "j/ch/sh",
+        7: "c/k/g/q",
+        8: "f/v/ph",
+        9: "p/b",
+      };
+
+      const INITIAL_WORD_LIMIT = 20;
+
+      let wordsByCode = {};
+      let currentDigits = "";
+      let breaks = new Set(); // indices i where a break occurs between digits[i] and digits[i+1]
+      let customSplits = false;
+      let includeLeading = false;
+      let expandedChunks = new Set();
+
+      const numberInput = document.getElementById("number-input");
+      const includeLeadingToggle = document.getElementById(
+        "include-leading-toggle",
+      );
+      const statusMsg = document.getElementById("status-msg");
+      const groupingSection = document.getElementById("grouping-section");
+      const groupBar = document.getElementById("group-bar");
+      const resetSplitsBtn = document.getElementById("reset-splits-btn");
+      const resultsSection = document.getElementById("results-section");
+      const resultsList = document.getElementById("results-list");
+
+      function defaultBreaks(len) {
+        const set = new Set();
+        for (let i = 1; i < len - 1; i += 2) {
+          set.add(i);
+        }
+        return set;
+      }
+
+      function setsEqual(a, b) {
+        if (a.size !== b.size) return false;
+        for (const v of a) {
+          if (!b.has(v)) return false;
+        }
+        return true;
+      }
+
+      function getChunks() {
+        if (!currentDigits) return [];
+        const chunks = [];
+        let start = 0;
+        for (let i = 0; i < currentDigits.length - 1; i++) {
+          if (breaks.has(i)) {
+            chunks.push({
+              start,
+              end: i + 1,
+              code: currentDigits.slice(start, i + 1),
+            });
+            start = i + 1;
+          }
+        }
+        chunks.push({
+          start,
+          end: currentDigits.length,
+          code: currentDigits.slice(start),
+        });
+        return chunks;
+      }
+
+      function soundsLabel(code) {
+        return code
+          .split("")
+          .map((d) => DIGIT_SOUNDS[d])
+          .join(" + ");
+      }
+
+      function updateDigits(newDigits) {
+        const prev = currentDigits;
+        currentDigits = newDigits;
+        expandedChunks.clear();
+
+        if (!newDigits) {
+          breaks = new Set();
+          customSplits = false;
+        } else if (!customSplits) {
+          breaks = defaultBreaks(newDigits.length);
+        } else if (newDigits.startsWith(prev) && prev.length > 0) {
+          // Preserve existing custom breaks on prefix, pair newly appended digits
+          const appendedStart = prev.length;
+          if (appendedStart > 0) {
+            breaks.add(appendedStart - 1);
+          }
+          for (let i = appendedStart + 1; i < newDigits.length - 1; i += 2) {
+            breaks.add(i);
+          }
+        } else if (prev.startsWith(newDigits)) {
+          // Backspaced from the end: keep valid remaining breaks
+          breaks = new Set(
+            [...breaks].filter((idx) => idx < newDigits.length - 1),
+          );
+        } else {
+          breaks = defaultBreaks(newDigits.length);
+          customSplits = false;
+        }
+
+        customSplits =
+          newDigits.length > 1 &&
+          !setsEqual(breaks, defaultBreaks(newDigits.length));
+        render();
+      }
+
+      function toggleBreak(index) {
+        if (breaks.has(index)) {
+          breaks.delete(index);
+        } else {
+          breaks.add(index);
+        }
+        customSplits = !setsEqual(breaks, defaultBreaks(currentDigits.length));
+        expandedChunks.clear();
+        render();
+      }
+
+      function splitChunkIntoPairs(start, end) {
+        for (let i = start + 1; i < end - 1; i += 2) {
+          breaks.add(i);
+        }
+        // If chunk length was 2 (e.g. had no matches), split into single digits
+        if (end - start === 2) {
+          breaks.add(start);
+        }
+        customSplits = !setsEqual(breaks, defaultBreaks(currentDigits.length));
+        expandedChunks.clear();
+        render();
+      }
+
+      function renderGroupBar(chunks) {
+        if (currentDigits.length < 2) {
+          groupingSection.classList.add("hidden");
+          return;
+        }
+
+        groupingSection.classList.remove("hidden");
+        resetSplitsBtn.classList.toggle("hidden", !customSplits);
+
+        const parts = [];
+        chunks.forEach((chunk, chunkIdx) => {
+          const inner = [];
+          for (let i = chunk.start; i < chunk.end; i++) {
+            inner.push(`<span class="digit-char">${currentDigits[i]}</span>`);
+            if (i < chunk.end - 1) {
+              inner.push(
+                `<button type="button" class="seam-btn split-seam" data-boundary="${i}" title="Split ${currentDigits[i]} | ${currentDigits[i + 1]}" aria-label="Split between ${currentDigits[i]} and ${currentDigits[i + 1]}"></button>`,
+              );
+            }
+          }
+          parts.push(`<div class="chunk-pill">${inner.join("")}</div>`);
+
+          if (chunkIdx < chunks.length - 1) {
+            const boundary = chunk.end - 1;
+            const nextChunk = chunks[chunkIdx + 1];
+            parts.push(
+              `<button type="button" class="seam-btn merge-seam" data-boundary="${boundary}" title="Merge ${chunk.code} and ${nextChunk.code}" aria-label="Merge ${chunk.code} and ${nextChunk.code}"></button>`,
+            );
+          }
+        });
+
+        groupBar.innerHTML = parts.join("");
+      }
+
+      function renderWordBlock(words, expandKey) {
+        const isExpanded = expandedChunks.has(expandKey);
+        const visibleWords = isExpanded
+          ? words
+          : words.slice(0, INITIAL_WORD_LIMIT);
+        const remaining = words.length - visibleWords.length;
+        const items = visibleWords
+          .map((w) => `<span class="word-item">${w}</span>`)
+          .join("");
+        const moreBtn =
+          remaining > 0
+            ? `<button type="button" class="more-btn" data-expand-key="${expandKey}">Show all ${words.length} words</button>`
+            : "";
+        return `<div class="word-list">${items}</div>${moreBtn}`;
+      }
+
+      function renderResults(chunks) {
+        if (chunks.length === 0) {
+          resultsSection.classList.add("hidden");
+          resultsList.innerHTML = "";
+          return;
+        }
+
+        resultsSection.classList.remove("hidden");
+
+        resultsList.innerHTML = chunks
+          .map((chunk, idx) => {
+            const entry = wordsByCode[chunk.code] || [[], []];
+            const cleanWords = entry[0] || [];
+            const otherWords = entry[1] || [];
+            const key = `${chunk.start}-${chunk.end}`;
+            const totalCount = includeLeading
+              ? cleanWords.length + otherWords.length
+              : cleanWords.length;
+
+            let bodyHtml = "";
+            if (totalCount > 0) {
+              if (cleanWords.length > 0) {
+                bodyHtml += renderWordBlock(cleanWords, `${key}-clean`);
+              }
+              if (includeLeading && otherWords.length > 0) {
+                const standaloneClass =
+                  cleanWords.length === 0 ? " standalone" : "";
+                bodyHtml += `
+                  <div class="other-words-group${standaloneClass}">
+                    <div class="other-words-label">Leading vowel / h, w, y:</div>
+                    ${renderWordBlock(otherWords, `${key}-other`)}
+                  </div>
+                `;
+              }
+            } else if (!includeLeading && otherWords.length > 0) {
+              const otherLabel =
+                otherWords.length === 1
+                  ? "1 word"
+                  : `${otherWords.length} words`;
+              bodyHtml = `<div class="no-words">No consonant-starting words for "${chunk.code}". <button type="button" class="link-btn" data-enable-leading="true">Include leading vowels / h, w, y (${otherLabel})</button></div>`;
+            } else {
+              const hint =
+                chunk.code.length > 4
+                  ? "Dictionary includes 1–4 digit words."
+                  : `No common words found for "${chunk.code}".`;
+              const splitBtn =
+                chunk.code.length > 1
+                  ? ` <button type="button" class="link-btn" data-split-start="${chunk.start}" data-split-end="${chunk.end}">Split group</button>`
+                  : "";
+              bodyHtml = `<div class="no-words">${hint}${splitBtn}</div>`;
+            }
+
+            const countLabel =
+              totalCount === 1 ? "1 word" : `${totalCount} words`;
+
+            return `
+              <div class="chunk-card" data-chunk-index="${idx}">
+                <div class="chunk-header">
+                  <div class="chunk-title">
+                    <span class="chunk-digits">${chunk.code}</span>
+                    <span class="chunk-sounds">${soundsLabel(chunk.code)}</span>
+                  </div>
+                  <span class="chunk-count">${countLabel}</span>
+                </div>
+                <div class="chunk-body">
+                  ${bodyHtml}
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      function render() {
+        const chunks = getChunks();
+        renderGroupBar(chunks);
+        renderResults(chunks);
+      }
+
+      groupBar.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-boundary]");
+        if (!btn) return;
+        toggleBreak(Number(btn.dataset.boundary));
+      });
+
+      resetSplitsBtn.addEventListener("click", () => {
+        breaks = defaultBreaks(currentDigits.length);
+        customSplits = false;
+        expandedChunks.clear();
+        render();
+      });
+
+      resultsList.addEventListener("click", (e) => {
+        const expandBtn = e.target.closest("[data-expand-key]");
+        if (expandBtn) {
+          expandedChunks.add(expandBtn.dataset.expandKey);
+          render();
+          return;
+        }
+        const enableLeadingBtn = e.target.closest("[data-enable-leading]");
+        if (enableLeadingBtn) {
+          includeLeading = true;
+          includeLeadingToggle.checked = true;
+          render();
+          return;
+        }
+        const splitBtn = e.target.closest("[data-split-start]");
+        if (splitBtn) {
+          splitChunkIntoPairs(
+            Number(splitBtn.dataset.splitStart),
+            Number(splitBtn.dataset.splitEnd),
+          );
+        }
+      });
+
+      includeLeadingToggle.addEventListener("change", (e) => {
+        includeLeading = e.target.checked;
+        render();
+      });
+
+      numberInput.addEventListener("input", (e) => {
+        const digitsOnly = e.target.value.replace(/\D/g, "");
+        updateDigits(digitsOnly);
+      });
+
+      async function init() {
+        try {
+          const res = await fetch("/json/major-system/words.json");
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          wordsByCode = await res.json();
+          numberInput.placeholder = "e.g. 194, 314159, 867-5309...";
+          numberInput.disabled = false;
+          numberInput.focus();
+          // In case browser restored input/checkbox values on reload
+          includeLeading = includeLeadingToggle.checked;
+          const initial = numberInput.value.replace(/\D/g, "");
+          if (initial) updateDigits(initial);
+        } catch (err) {
+          statusMsg.textContent = "Failed to load dictionary data.";
+          statusMsg.classList.remove("hidden");
+        }
+      }
+
+      init();
+    </script>
+  </body>
+</html>
