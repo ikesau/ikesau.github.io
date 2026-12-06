@@ -1,0 +1,138 @@
+---
+title: automating an anki major system
+tags:
+  - computers
+---
+
+<section>
+  <p>I do daily Anki flash cards to remember more of the things I read.</p>
+  <p>Some of the hardest cards to remember can be the ones involving dates.</p>
+  <p>
+    <em>
+      When did the Reformation start? Fifteen something.. Fifteen twenty? Agh,
+      no. Fifteen seventeen.
+    </em>
+  </p>
+  <p>
+    Randomly encoding arbitrary numbers into long term memory is difficult, and
+    fuzzy recalls and misfires mean that you never actually properly memorize
+    the card. Sometimes you can come up with a mnemonic to assist with this. I
+    remember the Seven Years’ War with “five six seven” because it started in
+    1756 and lasted 7 years.
+  </p>
+  <p>
+    But most of the time, it’s difficult to think of a catchy and relevant
+    mnemonic for any arbitrary date.
+  </p>
+  <p>
+    The
+    <a
+      href="https://en.wikipedia.org/wiki/Mnemonic_major_system"
+      target="_blank"
+      rel="noopener noreferrer"
+      >major system</a
+    >
+    is a solution to this problem.
+  </p>
+  <p>The idea is that you pair each digit to one or more consonants.</p>
+  <table style="width: 100%">
+    <thead>
+      <tr>
+        <th>Digit</th>
+        <th>Letter</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><span>0</span></td>
+        <td>s, z</td>
+      </tr>
+      <tr>
+        <td><span>1</span></td>
+        <td>t, d, th</td>
+      </tr>
+      <tr>
+        <td><span>2</span></td>
+        <td>n</td>
+      </tr>
+      <tr>
+        <td><span>3</span></td>
+        <td>m</td>
+      </tr>
+      <tr>
+        <td><span>4</span></td>
+        <td>r</td>
+      </tr>
+      <tr>
+        <td><span>5</span></td>
+        <td>l</td>
+      </tr>
+      <tr>
+        <td><span>6</span></td>
+        <td>j, ch, sh</td>
+      </tr>
+      <tr>
+        <td><span>7</span></td>
+        <td>c, k, g, q, ck</td>
+      </tr>
+      <tr>
+        <td><span>8</span></td>
+        <td>v, f, ph</td>
+      </tr>
+      <tr>
+        <td><span>9</span></td>
+        <td>p, b</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>
+    You can then use these pairings to encode numbers into sounds. For example,
+    1517 could be represented as <code>tltk</code>
+  </p>
+  <p>
+    You can then use these sounds to find words that you can associate with the
+    reformation.
+  </p>
+  <p>So, <code>tl</code> could be tile, or tool, or doll, et cetera.</p>
+  <a href="/tools/major-system/" target="_blank" rel="noopener noreferrer">
+    <p>I’ve made a tool to make it easy to search for these ↓</p>
+
+    <img
+      alt="A web UI showing a search bar with 1517 typed. Below are 2 boxes: 1 containing words that start with T and end with L, the other containing words that start with T and end with K."
+      class="full-width"
+      src="/images/major-system-tool-demo.webp"
+      width="1800"
+      height="1576"
+    />
+  </a>
+  <p>
+    The goal is to find words that can construct a short simple phrase that can
+    be associated with the date you’re trying to remember. In the case of the
+    reformation, it could be “Martin Luther has a
+    <strong>tool</strong> for a <strong>tack</strong>.”
+  </p>
+  <p>This can then (with some effort) be decoded back into 1517.</p>
+  <p>
+    I’ve made an agent skill that calls an image generation model to make
+    illustrations of these little scenes.
+  </p>
+  <img
+    src="/images/martin-luther-tool-tack.webp"
+    width="600"
+    height="600"
+    alt="A simplistic illustration of a man with a black floppy hat and robes standing in front of a wooden door, with a large hammer in one hand and a comically large thumbtack in the other."
+  />
+  <p>And so then, for any date I want to remember, I make my main card:</p>
+  <p><strong>Front:</strong> <em>In what year did X happen?</em></p>
+  <p><strong>Back:</strong> <em>XXXX</em></p>
+  <p>
+    And then I <em>also</em> make a major system mnemonic with a card that has
+    the image on the front, and the year on the back.
+  </p>
+  <p>
+    It’s a lot. It might introduce too much friction in a way that stops me from
+    adding date cards. But I’m pretty sure I’ll never forget when the
+    Reformation started.
+  </p>
+</section>
