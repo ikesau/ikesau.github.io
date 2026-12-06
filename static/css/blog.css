@@ -76,3 +76,26 @@ blockquote.chat-from-gpt {
   text-align: center;
   font-size: 0.875rem;
 }
+
+.blog-post table {
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 1rem;
+}
+
+.blog-post th,
+.blog-post td {
+  text-align: left;
+  padding: 4px 16px;
+  border-bottom: 1px solid #e6e6e6;
+}
+
+.blog-post th {
+  background: #f8f8f8;
+  border-bottom-color: #2c2c2c;
+}
+
+.blog-post td:first-child {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
