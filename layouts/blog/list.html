@@ -1,37 +1,20 @@
 {{ define "main" }}
 <div class="blog-index">
-  {{ range .Paginator.Pages }}
-  <article class="blog-preview" id="{{.Title | urlize}}">
-    <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
-    {{ with .Params.tags }}
-    <div class="post-tags">
-      {{ range . }}<a href="/tags/{{ . | urlize }}/" class="tag">{{ . }}</a>{{ end }}
+  <div class="blog-index-header">
+    <div class="blog-index-title">
+      <h1>{{ .Title }}</h1>
+      <a class="rss-link" href="/feed.xml" aria-label="RSS feed">
+        <span>RSS</span>
+        <img src="/images/feed.svg" height="20" width="20" alt="" />
+      </a>
     </div>
-    {{ end }}
-    <div class="summary">{{ .Summary }}</div>
-    {{ if .Truncated }}
-    <a href="{{ .RelPermalink }}" class="just-keep-reading">Keep reading →</a>
-    {{ end }}
-  </article>
-  {{ end }}
+    <div class="blog-index-meta">
+      <span>{{ len .Pages }} posts</span>
+      <span aria-hidden="true">·</span>
+      <a href="/tags/">tags</a>
+    </div>
+  </div>
 
-  <!-- Pagination -->
-  {{ if gt .Paginator.TotalPages 1 }}
-  <nav class="blog-pagination">
-    <!-- {{ if .Paginator.HasPrev }}
-    <a href="{{ .Paginator.Prev.URL }}">&laquo; Previous</a>
-    {{ end }}  -->
-    {{ range .Paginator.Pagers }} 
-        {{ if eq . $.Paginator }}
-        <span class="current">{{ .PageNumber }}</span>
-        {{ else }}
-        <a href="{{ .URL }}">{{ .PageNumber }}</a>
-        {{ end }} 
-    {{ end }} 
-    <!-- {{ if .Paginator.HasNext }}
-    <a href="{{ .Paginator.Next.URL }}">Next &raquo;</a>
-    {{ end }} -->
-  </nav>
-  {{ end }}
+  {{ partial "blog-archive.html" (dict "pages" .Pages) }}
 </div>
 {{ end }}

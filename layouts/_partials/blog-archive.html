@@ -1,0 +1,31 @@
+{{- $pages := .pages -}}
+{{- $currentTag := .currentTag | default "" -}}
+{{- range $pages.GroupByDate "2006" }}
+<section class="blog-year-group" aria-labelledby="year-{{ .Key }}">
+  <h2 class="blog-year" id="year-{{ .Key }}">
+    <span>{{ .Key }}</span>
+    <span class="blog-year-count">{{ len .Pages }}</span>
+  </h2>
+  <ul class="blog-list">
+    {{- range .Pages }}
+    {{- $visibleTags := slice -}}
+    {{- range .Params.tags }}
+      {{- if ne (lower .) (lower $currentTag) }}
+        {{- $visibleTags = $visibleTags | append . }}
+      {{- end }}
+    {{- end }}
+    <li class="blog-list-item">
+      <time class="blog-list-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 02" }}</time>
+      <div class="blog-list-entry">
+        <a class="blog-list-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+        {{- with $visibleTags }}
+        <span class="blog-list-tags">
+          {{- range . }}<a href="/tags/{{ . | urlize }}/" class="blog-list-tag">{{ . }}</a>{{ end }}
+        </span>
+        {{- end }}
+      </div>
+    </li>
+    {{- end }}
+  </ul>
+</section>
+{{- end }}
