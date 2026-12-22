@@ -1,5 +1,9 @@
 sup {
-  font-size: 0.825rem;
+  font-size: 0.75em;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+  top: -0.35em;
   margin-left: 2px;
   color: blue;
 }

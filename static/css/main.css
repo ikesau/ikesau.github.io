@@ -229,6 +229,17 @@ img.full-width {
   flex-shrink: 0;
 }
 
+.blog-list-draft {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.72rem;
+  line-height: 1.25;
+  color: #666;
+  background-color: #f5f5f5;
+  border: 1px dashed #aaa;
+  padding: 2px 6px;
+  white-space: nowrap;
+}
+
 .blog-list-tag {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 0.72rem;

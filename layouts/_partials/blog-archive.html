@@ -18,9 +18,10 @@
       <time class="blog-list-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 02" }}</time>
       <div class="blog-list-entry">
         <a class="blog-list-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
-        {{- with $visibleTags }}
+        {{- if or .Draft $visibleTags }}
         <span class="blog-list-tags">
-          {{- range . }}<a href="/tags/{{ . | urlize }}/" class="blog-list-tag">{{ . }}</a>{{ end }}
+          {{- if .Draft }}<span class="blog-list-draft">draft</span>{{ end }}
+          {{- range $visibleTags }}<a href="/tags/{{ . | urlize }}/" class="blog-list-tag">{{ . }}</a>{{ end }}
         </span>
         {{- end }}
       </div>
