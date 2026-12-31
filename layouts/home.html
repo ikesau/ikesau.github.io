@@ -38,6 +38,16 @@
     {{ end }}
   </ul>
 
+  <a href="/tools"><h3>tools</h3></a>
+
+  <ul class="tools-list">
+    {{ range first 5 (where .Site.RegularPages "Section" "tools") }}
+    <li>
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    </li>
+    {{ end }}
+  </ul>
+
   <a href="/reblogs"><h3>reblogs</h3></a>
 
   <h3>various code sketches</h3>
