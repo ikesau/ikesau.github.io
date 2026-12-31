@@ -50,6 +50,16 @@
 
   <a href="/reblogs"><h3>reblogs</h3></a>
 
+  <ul class="reblogs-list">
+    {{ range first 5 (sort hugo.Data.reblogs "date" "desc") }}
+    <li>
+      <a href="{{ .url }}" target="_blank" rel="noopener noreferrer"
+        >{{ .title }}</a
+      >
+    </li>
+    {{ end }}
+  </ul>
+
   <h3>various code sketches</h3>
   <ul class="decorating-vice">
     <li><a href="/eyes">eyes</a></li>
